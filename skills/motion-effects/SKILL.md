@@ -1,6 +1,6 @@
 ---
 name: motion-effects
-description: Chooses and builds showpiece motion effects for websites and apps from a catalogue of 59 with working CSS and JavaScript recipes, such as text scramble, count-up, parallax, glitch, page curl, holographic card, magnetic button, stacking cards, scrollytelling, pinning, horizontal scroll and liquid metal. Use when the user names one of these effects, or wants a hero, landing page, launch, scene transition, celebration, scroll effect or text animation to stand out. For everyday UI motion such as menus, buttons and dialogs, use motion-polish instead.
+description: Chooses and builds showpiece motion effects for websites and apps from a catalogue of 59 with working CSS and JavaScript recipes, such as text scramble, count-up, parallax, glitch, page curl, holographic card, magnetic button, stacking cards, scrollytelling, pinning, horizontal scroll and liquid metal. Use when the user names one of these effects, or wants a hero, landing page, launch, scene transition, celebration, scroll effect or text animation to stand out. For everyday UI motion such as menus, buttons and dialogs, use motion-polish instead. For Lenis smooth scrolling, themed scrollbars and reveal-on-scroll, use smooth-scroll instead.
 ---
 
 # Motion Effects
@@ -131,7 +131,7 @@ Cost is the performance risk: **L** low, **M** test on a mid-range phone, **H** 
 ## Rules
 
 - **Limit the budget.** One showpiece effect per screen, plus at most one quiet ambient effect.
-- **Leave scrolling alone.** Effects may follow the scroll position, but never change its speed or direction.
+- **Leave scrolling alone.** Effects may follow the scroll position, but never change its speed or direction. If the user wants smooth scrolling itself, use the `smooth-scroll` skill.
 - **Treat hover as a bonus.** Touch and keyboard users must get the same content and actions.
 - **Play once.** Entrance effects run once, not every time the user scrolls past.
 - **Never block the user.** Content must be readable and controls usable without waiting. Keep most effects under 800ms and scene transitions under 1 second.

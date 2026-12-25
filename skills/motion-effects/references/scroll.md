@@ -2,7 +2,7 @@
 
 Helpers such as `scrollProgress` and `reduceMotion` come from [setup.md](setup.md).
 
-- **Keep native scrolling.** These recipes react to the scroll position. They never change its speed or direction.
+- **Keep native scrolling.** These recipes react to the scroll position. They never change its speed or direction. They also work with Lenis from the `smooth-scroll` skill.
 - **Sticky needs a clear path.** `position: sticky` fails if a parent has `overflow: hidden`, `auto` or `scroll`. Use `overflow: clip` instead.
 - **Keep it short.** Long pinned sections feel stuck. Two or three screens of scrolling is usually enough.
 

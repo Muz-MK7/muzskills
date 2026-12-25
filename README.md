@@ -1,6 +1,6 @@
 # Muzskills
 
-Nine free skills that help AI coding agents fix and improve real websites and apps. They work with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other agents that support the [Agent Skills](https://agentskills.io) format.
+Ten free skills that help AI coding agents fix and improve real websites and apps. They work with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other agents that support the [Agent Skills](https://agentskills.io) format.
 
 ```bash
 npx skills add Muz-MK7/muzskills
@@ -16,6 +16,7 @@ npx skills add Muz-MK7/muzskills
 | [frontend-details](skills/frontend-details/SKILL.md) | It looks right but behaves badly. Runs 12 checks, from double submits to link previews | "Check the front-end details before launch" |
 | [motion-polish](skills/motion-polish/SKILL.md) | Menus, buttons and dialogs feel stiff, slow or shaky. Applies 30 motion rules | "Make this feel smoother" |
 | [motion-effects](skills/motion-effects/SKILL.md) | A hero, launch or scene change should stand out. Offers 59 effects with code | "Add a text scramble to my hero" |
+| [smooth-scroll](skills/smooth-scroll/SKILL.md) | Scrolling feels plain or stiff, or the scrollbar does not match. Sets up Lenis, themed scrollbars and 12 scroll animations | "Add smooth scrolling and a scrollbar in my brand colours" |
 | [header-styles](skills/header-styles/SKILL.md) | The header or navigation bar looks generic or fails on phones. Offers 8 styles with code | "Give my site a floating pill navbar" |
 | [footer-styles](skills/footer-styles/SKILL.md) | The footer looks generic. Offers 8 styles with code | "Give my site a pen and ink footer" |
 | [security-audit](skills/security-audit/SKILL.md) | You want security, privacy and legal risks checked before launch | "Is this app ready to launch safely?" |
@@ -73,6 +74,8 @@ The code samples were run in Chrome, with and without reduced motion where it ap
 ## Credits
 
 Many of the design, motion and writing ideas in these skills come from short videos by **[Charles Liu](https://www.instagram.com/charles.unemployed/)** (@charles.unemployed). The explanations and code were written separately for this project. Charles Liu is not affiliated with it and has not endorsed it.
+
+The `smooth-scroll` skill uses [Lenis](https://github.com/darkroomengineering/lenis) by darkroom.engineering, which is free under the MIT licence. It is not included in this repository.
 
 ## Licence
 
