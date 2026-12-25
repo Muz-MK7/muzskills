@@ -1,0 +1,10 @@
+# Private working notes
+improve.md
+Universal_Platform_Legal_Security_Audit_Claude_Code_Template.md
+
+.claude/
+.agents/
+node_modules/
+.env*
+.DS_Store
+Thumbs.db
