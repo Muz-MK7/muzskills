@@ -69,6 +69,10 @@ Every skill except `security-audit` can edit your code, so commit your work firs
 
 The code samples were run in Chrome, with and without reduced motion where it applies. They have not yet been tested in Safari, Firefox or on real phones. If something does not work for you, please [open an issue](https://github.com/Muz-MK7/muzskills/issues).
 
+## Credits
+
+Many of the design, motion and writing ideas in these skills come from short videos by **Charles Liu**. The explanations and code were written separately for this project. Charles Liu is not affiliated with it and has not endorsed it.
+
 ## Licence
 
 [MIT](LICENSE). You can use, change and share these skills, including in commercial work.
