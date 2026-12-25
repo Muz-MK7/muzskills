@@ -100,7 +100,7 @@ The code samples were run in Chrome, with and without reduced motion where it ap
 
 ## Who made this
 
-Hi, I'm Muazam Khan, a full-stack engineer. I break things on both ends, then fix them. I'm the founder of LinkToLaw, co-founder of [GrowBaby](https://growbaby.io) and CTO of HalalMe.
+Hi, I'm MuzMK7, a full-stack engineer. I break things on both ends, then fix them. I'm the founder of LinkToLaw, co-founder of [GrowBaby](https://growbaby.io) and CTO of HalalMe.
 
 See my work at **[muzmk7.com](https://www.muzmk7.com/)**.
 
