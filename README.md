@@ -71,7 +71,7 @@ The code samples were run in Chrome, with and without reduced motion where it ap
 
 ## Credits
 
-Many of the design, motion and writing ideas in these skills come from short videos by **Charles Liu**. The explanations and code were written separately for this project. Charles Liu is not affiliated with it and has not endorsed it.
+Many of the design, motion and writing ideas in these skills come from short videos by **[Charles Liu](https://www.instagram.com/charles.unemployed/)** (@charles.unemployed). The explanations and code were written separately for this project. Charles Liu is not affiliated with it and has not endorsed it.
 
 ## Licence
 
