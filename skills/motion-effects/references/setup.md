@@ -18,12 +18,12 @@ In React, Vue or similar, run the JavaScript after the element mounts, use refs 
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-delay: 0s !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important; /* not 0.01ms: that starts a tiny transition on every element */
   }
 }
 ```
 
-The CSS block does not stop JavaScript animations. Those check `reduceMotion()`.
+The CSS block does not stop JavaScript animations. Those check `reduceMotion()`. With a transition duration of `0s`, the `transitionend` event never fires, so do not wait for it.
 
 ## JavaScript
 
