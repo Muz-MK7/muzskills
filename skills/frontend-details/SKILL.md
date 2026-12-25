@@ -183,7 +183,9 @@ Hit areas must not overlap, so leave enough space between neighbours. A parent w
 
 If keyboard focus also gets hidden behind the header, use `scroll-padding-top` on `html` instead. Do not use both, because the distances add up.
 
-**Test:** open a URL ending in `#section`, and click each in-page link on mobile and desktop.
+**Watch `id="top"`.** Never put it on a sticky or fixed header. The header is always in view, so a "Back to top" or logo link scrolls nowhere. Leave the id out: browsers treat `#top` as the top of the page when no element uses it.
+
+**Test:** open a URL ending in `#section`, and click each in-page link on mobile and desktop. Click "Back to top" from the bottom of the page too.
 
 ### 7. Pause toasts on hover
 

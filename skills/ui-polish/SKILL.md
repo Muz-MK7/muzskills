@@ -1,6 +1,6 @@
 ---
 name: ui-polish
-description: Audits and fixes the visual design of an existing website or app using 53 rules plus 10 typography details, covering hierarchy, spacing, typography, colour, contrast, icons, buttons, forms, tables, shadows, dark mode and loading states. Use when the user says their site or app looks generic, cluttered, unfinished, inconsistent or AI-generated, or asks to polish, clean up, refine or improve the UI. For animation use motion-polish instead, for confusing flows or structure use ux-laws, and for behaviour such as form validation, toasts or theme flash use frontend-details.
+description: Audits and fixes the visual design of an existing website or app using 53 rules plus 10 typography details, covering hierarchy, spacing, typography, colour, contrast, icons, buttons, forms, tables, shadows, dark mode and loading states. Use when the user says their site or app looks generic, cluttered, unfinished, inconsistent or AI-generated, or asks to polish, clean up, refine or improve the UI. For animation use motion-polish instead, for confusing flows or structure use ux-laws, and for behaviour such as form validation, toasts or theme flash use frontend-details. To choose a new visual style, palette or fonts, use art-direction.
 ---
 
 # UI Polish
@@ -232,6 +232,14 @@ It works only with a clean white background, and it slightly darkens and tints t
 ```
 
 Leave at least that much space at the edge of the screen on mobile.
+
+Table rows need a different method. A `::before` on the row becomes an extra cell and breaks the columns, so put it on the first cell:
+
+```css
+table { isolation: isolate; border-collapse: collapse; }
+tbody tr { position: relative; }
+tbody tr:hover > :first-child::before { content: ""; position: absolute; inset: 0 -12px; z-index: -1; border-radius: 8px; background: #0000000d; }
+```
 
 **46. Keep button labels on one line.** Use `white-space: nowrap`, shorten the label, and let a row of buttons wrap onto a new line instead. Check long translations and 200% text size, and allow wrapping if the label would be cut off.
 
