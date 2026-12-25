@@ -1,6 +1,6 @@
 ---
 name: footer-styles
-description: Designs and builds distinctive website footers in 8 styles with working HTML, CSS and SVG recipes, covering line and wash, long exposure, mega footer, accent colour, pen and ink, blue hour, engraving and film grain. Use when the user wants a new, better, memorable or illustrated footer, says their footer looks boring or generic, or names one of these styles.
+description: Designs and builds distinctive website footers in 8 styles with working HTML, CSS and SVG recipes, covering line and wash, long exposure, mega footer, accent colour, pen and ink, blue hour, engraving and film grain. Use when the user wants a new, better, memorable or illustrated footer, says their footer looks boring or generic, or names one of these styles. For headers and navigation bars use header-styles instead.
 ---
 
 # Footer Styles
