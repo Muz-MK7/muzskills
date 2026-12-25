@@ -1,5 +1,7 @@
 # Muzskills
 
+**[See the skills in action](https://muz-mk7.github.io/muzskills-site/)**: flip a few switches and watch a plain page get better.
+
 Sixteen free skills that help AI coding agents build, improve and check real websites and apps. They work with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other agents that support the [Agent Skills](https://agentskills.io) format.
 
 ```bash
@@ -95,6 +97,12 @@ Every skill except `security-audit` can edit your code, so commit your work firs
 ## Testing
 
 The code samples were run in Chrome, with and without reduced motion where it applies. The checking scripts were run on pages with planted mistakes and on a finished site. They have not yet been tested in Safari, Firefox or on real phones. If something does not work for you, please [open an issue](https://github.com/Muz-MK7/muzskills/issues).
+
+## Who made this
+
+Hi, I'm Muazam Khan, a full-stack engineer. I break things on both ends, then fix them. I'm the founder of LinkToLaw, co-founder of [GrowBaby](https://growbaby.io) and CTO of HalalMe.
+
+See my work at **[muzmk7.com](https://www.muzmk7.com/)**.
 
 ## Credits
 
