@@ -38,13 +38,13 @@ Use motion to show cause and effect, keep the user oriented and confirm actions.
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important; /* not 0.01ms: that starts a tiny transition on every element */
     scroll-behavior: auto !important;
   }
 }
 ```
 
-Merge these with existing tokens instead of creating a second set.
+Merge these with existing tokens instead of creating a second set. With a duration of `0s`, the `transitionend` event never fires, so code that waits for it needs another way to finish when reduced motion is on.
 
 ## The 30 rules
 
