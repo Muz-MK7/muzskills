@@ -106,8 +106,6 @@ See my work at **[muzmk7.com](https://www.muzmk7.com/)**.
 
 ## Credits
 
-Many of the design, motion and writing ideas in these skills come from short videos by **[Charles Liu](https://www.instagram.com/charles.unemployed/)** (@charles.unemployed). The explanations and code were written separately for this project. Charles Liu is not affiliated with it and has not endorsed it.
-
 The `smooth-scroll` skill uses [Lenis](https://github.com/darkroomengineering/lenis) by darkroom.engineering, which is free under the MIT licence. It is not included in this repository.
 
 ## Licence
