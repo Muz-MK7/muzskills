@@ -1,6 +1,6 @@
 ---
 name: art-direction
-description: Creates a distinctive visual direction for a new website, landing page or brand refresh, covering the concept, colour palette, typefaces, pictures, shapes and one memorable idea, with a contrast checker and 8 starting directions. Use when starting a design from nothing, when the user has no brand colours or fonts, wants something unique, bold, premium or creative, asks for a colour palette, font pairing, moodboard or visual style, or says a design looks like every other AI-made site. For fixing the details of an existing design use ui-polish instead.
+description: Creates a distinctive visual direction for a new website, landing page or brand refresh, covering the concept, colour palette, typefaces, pictures, shapes and one memorable idea, with a contrast checker and 8 starting directions. Use when starting a design from nothing, when the user has no brand colours or fonts, wants something unique, bold, premium or creative, asks for a colour palette, font pairing, moodboard or visual style, or says a design looks like every other AI-made site. For fixing the details of an existing design use ui-polish instead. To follow the design of a site the user links to use site-remake.
 ---
 
 # Art Direction

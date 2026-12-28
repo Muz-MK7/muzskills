@@ -2,7 +2,7 @@
 
 **[See the skills in action](https://muz-mk7.github.io/muzskills-site/)**: flip a few switches and watch a plain page get better.
 
-Sixteen free skills that help AI coding agents build, improve and check real websites and apps. They work with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other agents that support the [Agent Skills](https://agentskills.io) format.
+Seventeen free skills that help AI coding agents build, improve and check real websites and apps. They work with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other agents that support the [Agent Skills](https://agentskills.io) format.
 
 ```bash
 npx skills add Muz-MK7/muzskills
@@ -17,6 +17,7 @@ npx skills add Muz-MK7/muzskills
 | [website-builder](skills/website-builder/SKILL.md) | You want a whole site or page made from a short brief. Runs the other skills in the right order | "Make me a website for my barber shop" |
 | [art-direction](skills/art-direction/SKILL.md) | The design needs its own look. Picks a concept, colours, fonts and pictures | "Give this a bold look that does not feel AI-made" |
 | [landing-page](skills/landing-page/SKILL.md) | A page has to explain, sell or invite. Offers 8 heroes and 8 sections with code | "Build a hero and pricing section for my app" |
+| [site-remake](skills/site-remake/SKILL.md) | You like how another site is built and want that in your own brand. Measures it, rebuilds it, then compares the two | "Make me a site like this one, in my branding: example.com" |
 
 ### Improve
 
@@ -96,7 +97,7 @@ Every skill except `security-audit` can edit your code, so commit your work firs
 
 ## Testing
 
-The code samples were run in Chrome, with and without reduced motion where it applies. The checking scripts were run on pages with planted mistakes and on a finished site. They have not yet been tested in Safari, Firefox or on real phones. If something does not work for you, please [open an issue](https://github.com/Muz-MK7/muzskills/issues).
+The code samples were run in Chrome, with and without reduced motion where it applies. The checking scripts were run on pages with planted mistakes and on finished sites. The `site-remake` scripts were run on four sites, including one full remake. They have not yet been tested in Safari, Firefox or on real phones. If something does not work for you, please [open an issue](https://github.com/Muz-MK7/muzskills/issues).
 
 ## Who made this
 

@@ -104,6 +104,64 @@ const inspect = () => {
     if (box.bottom < 0 && scrollY === 0) continue; // a hidden skip link
     if (box.height < 24 || box.width < 24) add('Tap target under 24px', el, `${Math.round(box.width)}x${Math.round(box.height)}`);
   }
+  // Text that is cut off by its container, or lies on top of other text.
+  const lines = [];
+  for (const el of all) {
+    if (!shown(el) || el.closest('[aria-hidden="true"], dialog, [hidden]')) continue;
+    const nodes = [...el.childNodes].filter((node) => node.nodeType === 3 && node.textContent.trim());
+    if (!nodes.length) continue;
+    const boxes = nodes.flatMap((node) => { const range = document.createRange(); range.selectNodeContents(node); return [...range.getClientRects()]; }).filter((b) => b.width > 2 && b.height > 2);
+    const parents = [];
+    for (let node = el; node && node !== document.documentElement; node = node.parentElement) parents.push(node);
+    const styles = parents.map((node) => getComputedStyle(node));
+    if (parents.some((node) => node.getAnimations().length)) continue; // still moving, such as a marquee
+    if (styles.some((s) => s.textOverflow === 'ellipsis' || (s.webkitLineClamp && s.webkitLineClamp !== 'none'))) continue; // shortened on purpose
+    let cut = false;
+    let hidden = false;
+    parents.some((node, i) => {
+      if (node === document.body) return true;
+      const s = styles[i];
+      const box = node.getBoundingClientRect();
+      if (/auto|scroll/.test(s.overflowX) || /auto|scroll/.test(s.overflowY)) return true; // the visitor can scroll to it
+      const clipX = /hidden|clip/.test(s.overflowX);
+      const clipY = /hidden|clip/.test(s.overflowY);
+      if (!clipX && !clipY) return false;
+      if (box.width <= 2 || box.height <= 2) { hidden = true; return true; } // text kept for screen readers only
+      for (const b of boxes) {
+        const seenX = Math.min(b.right, box.right) - Math.max(b.left, box.left);
+        const seenY = Math.min(b.bottom, box.bottom) - Math.max(b.top, box.top);
+        if (seenX <= 0 || seenY <= 0) continue; // fully hidden, such as a closed panel
+        if (clipX && b.width - seenX > Math.max(4, b.width * 0.03)) cut = true;
+        if (clipY && b.height - seenY > b.height * 0.35) cut = true;
+      }
+      return false;
+    });
+    if (hidden) continue;
+    if (cut) add('Text cut off', el);
+    if (!styles.some((s) => /fixed|sticky/.test(s.position))) for (const b of boxes) lines.push({ el, left: b.left, right: b.right, top: b.top + scrollY, bottom: b.bottom + scrollY });
+  }
+  lines.sort((a, b) => a.top - b.top);
+  const start = scrollY;
+  const reported = new Set();
+  for (let i = 0; i < lines.length; i++) {
+    for (let j = i + 1; j < lines.length && lines[j].top < lines[i].bottom; j++) {
+      const [a, b] = [lines[i], lines[j]];
+      if (a.el.contains(b.el) || b.el.contains(a.el) || reported.has(a.el)) continue;
+      const wide = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+      const tall = Math.min(a.bottom, b.bottom) - b.top;
+      if (wide < 6 || tall < Math.min(a.bottom - a.top, b.bottom - b.top) * 0.4) continue;
+      scrollTo({ top: b.top - innerHeight / 2, behavior: 'instant' });
+      const stack = document.elementsFromPoint(Math.max(a.left, b.left) + wide / 2, b.top + tall / 2 - scrollY);
+      const [first, second] = [stack.indexOf(a.el), stack.indexOf(b.el)].sort((x, y) => x - y);
+      if (first < 0) continue; // covered, or not both on screen at once
+      const solid = stack.slice(first, second).some((el) => { const s = getComputedStyle(el); const c = parse(s.backgroundColor); return s.backgroundImage !== 'none' || (c && (c[3] ?? 1) > 0.9); });
+      if (solid) continue; // one is properly in front of the other
+      reported.add(a.el);
+      add('Text on top of text', a.el, `and "${b.el.textContent.trim().replace(/\s+/g, ' ').slice(0, 30)}"`);
+    }
+  }
+  scrollTo({ top: start, behavior: 'instant' });
+  for (const face of document.fonts) if (face.status === 'error') add('Font did not load', null, face.family);
   for (const el of document.querySelectorAll('h1, h2, h3, p, li, img')) {
     if (el.closest('[aria-hidden="true"], dialog, [hidden], nav, details')) continue;
     if (el.checkVisibility() && !el.checkVisibility({ opacityProperty: true })) add('Still invisible after scrolling', el);
@@ -138,6 +196,10 @@ await Promise.all(views.map(async (view) => {
   });
   page.on('response', (response) => {
     if (response.status() >= 400 && !response.url().endsWith('/favicon.ico')) note(view.name, 'Missing file', `${response.status()} ${response.url()}`);
+  });
+  page.on('requestfailed', (request) => { // no answer at all, so there is no status to report
+    const reason = request.failure()?.errorText ?? 'failed';
+    if (!/ERR_ABORTED/.test(reason)) note(view.name, 'File did not load', `${reason.replace('net::', '')} ${request.url().slice(0, 160)}`);
   });
   try {
     await page.goto(url, { waitUntil: 'load', timeout: 30000 });

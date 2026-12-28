@@ -1,6 +1,6 @@
 ---
 name: website-builder
-description: Plans and builds a complete website or landing page from a short brief, taking it from questions and design direction through copy, layout, motion, testing and launch, and using the other Muzskills at the right moment. Use when the user asks to create, build, design or redesign a whole website, landing page, homepage or portfolio from scratch, or says "make me a website" or "use all the skills". For one part only, such as a header, some copy or an animation, use that skill directly.
+description: Plans and builds a complete website or landing page from a short brief, taking it from questions and design direction through copy, layout, motion, testing and launch, and using the other Muzskills at the right moment. Use when the user asks to create, build, design or redesign a whole website, landing page, homepage or portfolio from scratch, or says "make me a website" or "use all the skills". To rebuild a site the user links to in their own brand use site-remake. For one part only, such as a header, some copy or an animation, use that skill directly.
 ---
 
 # Website Builder
@@ -19,6 +19,8 @@ Look in the project first: existing pages, brand files, content, framework and p
 - Where will it live, and where do forms go?
 
 Ask at most four questions, in one message. If the user wants you to go ahead, choose sensible answers, and write each one in a list of **assumptions** to hand back at the end.
+
+If they want the same site as a link they gave, in their own brand, switch to `site-remake`. If they only like its mood, carry on here.
 
 ### 2. Decide the direction
 
@@ -66,14 +68,14 @@ If one of these skills is not installed, follow the step from your own knowledge
 
 ## Page check
 
-[scripts/check-page.mjs](scripts/check-page.mjs) opens a page in Chrome at four widths, scrolls through it, and saves screenshots. It reports sideways scrolling, script errors, missing files, links to missing sections, images without `alt`, small text, small tap targets, low contrast on plain backgrounds, and anything still hidden after scrolling. It also checks reduced motion and JavaScript turned off.
+[scripts/check-page.mjs](scripts/check-page.mjs) opens a page in Chrome at four widths, scrolls through it, and saves screenshots. It reports sideways scrolling, script errors, files and fonts that did not load, text that is cut off or lies on other text, links to missing sections, images without `alt`, small text, small tap targets, low contrast on plain backgrounds, and anything still hidden after scrolling. It also checks reduced motion and JavaScript turned off.
 
 ```bash
 npm install --no-save playwright-core
 node path/to/website-builder/scripts/check-page.mjs http://localhost:3000
 ```
 
-It needs Chrome or Edge on the computer. Screenshots go to `page-check/`, which should not be committed. It cannot judge design, or text over pictures and gradients. Your eyes do that.
+It needs Chrome or Edge on the computer. Screenshots go to `page-check/`, which should not be committed. It cannot judge design, text over pictures and gradients, or faults inside artwork marked `aria-hidden`. Your eyes do that.
 
 ## Rules
 
