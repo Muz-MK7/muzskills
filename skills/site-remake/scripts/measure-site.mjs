@@ -177,12 +177,19 @@ for (const file of ['measure.json', 'measure.md']) await rm(path.join(out, file)
 const browser = await launch();
 const result = { url, measured: new Date().toISOString(), views: {}, rules: null, motion: [], menus: [], hover: [], notes: [] };
 
+// Pages in one group share downloaded files, so a heavy site is fetched twice and not seven times.
+const groups = { mouse: await browser.newContext({ serviceWorkers: 'block' }), touch: await browser.newContext({ serviceWorkers: 'block', hasTouch: true }) };
+const visit = async (page) => {
+  const reply = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForLoadState('load', { timeout: 10000 }).catch(() => {}); // some pages never finish loading
+  return reply;
+};
 const open = async (view, options = {}) => {
-  const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: view.width, height: view.height }, hasTouch: Boolean(view.touch), ...options });
-  const page = await context.newPage();
+  const page = await groups[view.touch ? 'touch' : 'mouse'].newPage();
   page.setDefaultTimeout(8000);
-  const reply = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await page.waitForLoadState('load', { timeout: 8000 }).catch(() => {}); // some pages never finish loading
+  await page.setViewportSize({ width: view.width, height: view.height });
+  if (options.reducedMotion) await page.emulateMedia({ reducedMotion: options.reducedMotion });
+  const reply = await visit(page);
   if (reply && reply.status() >= 400) result.notes.push(`${view.name}: the server answered ${reply.status()}. This may be a block page, so do not trust the measurements.`);
   await page.waitForTimeout(1500);
   return page;
@@ -196,13 +203,19 @@ const attempt = async (label, job) => {
   if (queue.length) queue.shift()(); else free += 1;
 };
 
+await Promise.all(Object.values(groups).map(async (group) => { // the first visit fills the shared cache
+  const page = await group.newPage();
+  await visit(page).catch(() => {});
+  await page.close();
+}));
+
 const layout = views.map((view) => attempt(`${view.name} layout`, async () => {
   const page = await open(view);
   const seen = new Map();
   const collect = async () => { for (const item of await page.evaluate(moving)) { const key = `${item.name}|${item.changes}|${item.trigger}`; const old = seen.get(key); if (old) old.count += 1; else seen.set(key, { ...item, count: 1 }); } };
   const shots = [];
   let slow = 0;
-  for (let part = 1, y = 0; part <= 16; part++) { // one screenshot per screen, as a visitor sees it
+  for (let part = 1, y = 0; part <= 24; part++) { // one screenshot per screen, as a visitor sees it
     if (view.name === '1440') await collect(); // catches entrance motion while it runs
     await page.waitForTimeout(500);
     const file = `${view.name}-${String(part).padStart(2, '0')}.png`;
@@ -229,7 +242,7 @@ const layout = views.map((view) => attempt(`${view.name} layout`, async () => {
   if (data.header) data.header.staysOnScroll = stays;
   result.views[view.name] = { ...data, shots };
   if (view.name === '1440') { result.motion = [...seen.values()]; result.rules = await page.evaluate(rules); }
-  await page.context().close();
+  await page.close();
 }));
 
 // Opens the header's menus. It only presses buttons that say they expand something.
@@ -253,7 +266,7 @@ const menus = [views[0], views[2]].map((view) => attempt(`${view.name} menus`, a
     if ((await handle.getAttribute('aria-expanded').catch(() => null)) === 'true') await handle.evaluate((el) => el.click());
     await page.waitForTimeout(300);
   }
-  await page.context().close();
+  await page.close();
 }));
 
 const hover = attempt('hover', async () => {
@@ -275,13 +288,13 @@ const hover = attempt('hover', async () => {
     result.hover.push({ text: info.text, changes });
     await page.mouse.move(2, 890);
   }
-  await page.context().close();
+  await page.close();
 });
 
 const reduced = attempt('reduced motion', async () => {
   const page = await open(views[0], { reducedMotion: 'reduce' });
   result.reducedMotionAnimations = await page.evaluate(() => document.getAnimations().length);
-  await page.context().close();
+  await page.close();
 });
 
 await Promise.all([...layout, ...menus, hover, reduced]);

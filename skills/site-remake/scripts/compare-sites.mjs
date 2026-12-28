@@ -21,6 +21,22 @@ const same = (label, mine, theirs, slack) => {
   checks += 1;
   if (mine == null || theirs == null ? mine !== theirs : Math.abs(mine - theirs) > slack) off.push(`${label}: ${mine ?? 'missing'}, reference ${theirs ?? 'none'}`);
 };
+// Pairs headings by how far down the page they are, keeping their order. One heading that only one
+// site has must not shift all the pairs after it. Size is left out, so it cannot flatter the score.
+const pair = (a, b) => {
+  const [m, n, gap] = [a.headings.length, b.headings.length, 6];
+  const far = (i, j) => Math.abs((100 * a.headings[i].y) / a.height - (100 * b.headings[j].y) / b.height);
+  const cost = Array.from({ length: m + 1 }, (_, i) => Array.from({ length: n + 1 }, (_, j) => (i && j ? 0 : (i + j) * gap)));
+  for (let i = 1; i <= m; i += 1) for (let j = 1; j <= n; j += 1) cost[i][j] = Math.min(cost[i - 1][j - 1] + far(i - 1, j - 1), cost[i - 1][j] + gap, cost[i][j - 1] + gap);
+  const found = Array(m).fill(null);
+  for (let i = m, j = n; i && j;) {
+    if (cost[i][j] === cost[i - 1][j - 1] + far(i - 1, j - 1)) { i -= 1; j -= 1; found[i] = b.headings[j]; } else if (cost[i][j] === cost[i - 1][j] + gap) i -= 1; else j -= 1;
+  }
+  return found;
+};
+// A heading far taller than its small text is a picture of words, so its text size says nothing.
+const drawn = (h) => h.size <= 20 && h.line && h.h >= h.line * 6;
+const pictures = new Set();
 for (const view of ['1440', '768', '375']) {
   const a = ref.views[view];
   const b = own.views[view];
@@ -32,12 +48,13 @@ for (const view of ['1440', '768', '375']) {
   if (Boolean(b.header?.staysOnScroll) !== Boolean(a.header?.staysOnScroll)) off.push(`${view} header: ${b.header?.staysOnScroll ? 'stays' : 'does not stay'} after scrolling, unlike the reference`);
   same(`${view} heading edge`, b.contentEdge, a.contentEdge, 6);
   same(`${view} headings`, b.headings.length, a.headings.length, 0);
+  const pairs = pair(a, b);
   a.headings.forEach((h, i) => {
-    const mine = b.headings[i];
-    if (!mine) return;
+    const mine = pairs[i];
     const label = `${view} heading ${i + 1}`;
-    same(`${label} size`, mine.size, h.size, Math.max(1, h.size * 0.05));
-    if (h.line && mine.line) same(`${label} line height`, mine.line, h.line, Math.max(1, h.line * 0.05));
+    if (!mine) { checks += 1; off.push(`${label}: nothing at this place on the remake`); return; }
+    if (drawn(h) || drawn(mine)) pictures.add(label); else same(`${label} size`, mine.size, h.size, Math.max(1, h.size * 0.05));
+    if (h.line && mine.line && !pictures.has(label)) same(`${label} line height`, mine.line, h.line, Math.max(1, h.line * 0.05));
     same(`${label} position down the page (%)`, Math.round((100 * mine.y) / b.height), Math.round((100 * h.y) / a.height), 4);
   });
 }
@@ -51,6 +68,7 @@ checks += 1;
 if (kinds(ref, 'scroll') && !kinds(own, 'scroll')) off.push(`Scroll motion: none, reference has ${kinds(ref, 'scroll')} kinds`);
 
 for (const line of off) console.log(`Different  ${line}`);
+if (pictures.size) console.log(`Not compared  text size of ${[...pictures].join(', ')}: drawn as a picture. Compare by eye.`);
 console.log(`\n${checks - off.length} of ${checks} measurements match.`);
 console.log('This compares size, place and presence only. It cannot see a broken card, a bad picture or a weak design.');
 
