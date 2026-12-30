@@ -51,6 +51,12 @@ npx skills add Muz-MK7/muzskills
 
 **Improving a site you already have?** Go in this order: `ux-laws`, `copy-polish`, `ui-polish`, `motion-polish`, `frontend-details`, `accessibility`, `site-speed`, `seo-basics`, then `security-audit`.
 
+## Made with Muzskills
+
+![Flowery's first screen: a plaster ring around a blue sky, filled with flame lilies, spotted purple orchids and a pink anthurium](images/flowery.jpg)
+
+**Flowery** is a concept page for a made-up flower studio, built with Claude Code and Muzskills from one reference picture. The skills guided the layout, scrolling, motion and accessibility. The 3D flowers were rendered in Blender, which the skills do not cover.
+
 ## Install
 
 You need [Node.js](https://nodejs.org) for the `npx` commands. Run them inside your project. The installer asks which skills and which agents you want.
