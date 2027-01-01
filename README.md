@@ -8,6 +8,32 @@ Seventeen free skills that help AI coding agents build, improve and check real w
 npx skills add Muz-MK7/muzskills
 ```
 
+## Made with Muzskills
+
+Three pages built with Claude Code and these skills. They are concepts, so the products and prices are samples. The quoted prompts are the opening requests, with the wording tidied. Some changes were asked for afterwards.
+
+### HungryBox
+
+<a href="https://muz-mk7.github.io/muzskills-site/examples/hungrybox/"><img src="images/hungrybox.gif" width="720" alt="The HungryBox page scrolling from a red food truck to a burger that separates into seven labelled layers"></a>
+
+> Follow all of these skills and create a landing page for HungryBox, a food truck fast food brand.
+
+The agent wrote the words, drew the pictures and built the page. **[Open HungryBox](https://muz-mk7.github.io/muzskills-site/examples/hungrybox/)**
+
+### Flowery
+
+<a href="https://muz-mk7.github.io/muzskills-site/examples/flowery/"><img src="images/flowery.gif" width="720" alt="The Flowery page zooming through a round plaster window of orange lilies and purple orchids into a blue sky"></a>
+
+> Make a landing page for flower bouquets, fully realistic, with flowing 3D and scrolling animations. I want it like this picture.
+
+The skills guided the layout, scrolling, motion and accessibility. The 3D flowers were rendered in Blender, which the skills do not cover. **[Open Flowery](https://muz-mk7.github.io/muzskills-site/examples/flowery/)** (loads up to 12 MB of pictures)
+
+### Brinebox
+
+<a href="https://muz-mk7.github.io/muzskills-site/examples/brinebox/"><img src="images/brinebox.gif" width="720" alt="The Brinebox page scrolling from a smiling pickle jar to rows of moving labels and a wooden-framed screen"></a>
+
+Made with `site-remake`, which was given an existing website and asked for the same structure in a new brand. The name, words, colours and drawings are all new. **[Open Brinebox](https://muz-mk7.github.io/muzskills-site/examples/brinebox/)**
+
 ## Skills
 
 ### Start
@@ -50,12 +76,6 @@ npx skills add Muz-MK7/muzskills
 **Starting a new site?** Ask for `website-builder`. It uses the others as it goes, so install them all.
 
 **Improving a site you already have?** Go in this order: `ux-laws`, `copy-polish`, `ui-polish`, `motion-polish`, `frontend-details`, `accessibility`, `site-speed`, `seo-basics`, then `security-audit`.
-
-## Made with Muzskills
-
-![Flowery's first screen: a plaster ring around a blue sky, filled with flame lilies, spotted purple orchids and a pink anthurium](images/flowery.jpg)
-
-**Flowery** is a concept page for a made-up flower studio, built with Claude Code and Muzskills from one reference picture. The skills guided the layout, scrolling, motion and accessibility. The 3D flowers were rendered in Blender, which the skills do not cover.
 
 ## Install
 
