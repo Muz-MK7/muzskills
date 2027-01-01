@@ -2,6 +2,8 @@
 
 **[See the skills in action](https://muz-mk7.github.io/muzskills-site/)**: flip a few switches and watch a plain page get better.
 
+**[Copy a piece from the gallery](https://muz-mk7.github.io/muzskills-site/gallery/)**: 24 headers, footers, heroes and effects, each with its code and a prompt for your agent.
+
 Seventeen free skills that help AI coding agents build, improve and check real websites and apps. They work with Claude Code, Cursor, Codex, GitHub Copilot, Gemini CLI and other agents that support the [Agent Skills](https://agentskills.io) format.
 
 ```bash
